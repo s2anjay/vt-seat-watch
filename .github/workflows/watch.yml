@@ -1,0 +1,14 @@
+name: vt-seat-watch
+on:
+  schedule: [{cron: "*/5 * * * *"}]
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: {path: state, key: "state-${{ github.run_id }}", restore-keys: state-}
+      - run: mkdir -p state && python watch.py
+        env: {NTFY_TOPIC: "${{ secrets.NTFY_TOPIC }}", STATE_DIR: state}
