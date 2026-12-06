@@ -40,9 +40,19 @@ def notify():
 if __name__ == "__main__":
     if "--test" in sys.argv:
         MSG = "TEST: VT seat watch is working. " + MSG; notify(); print("test sent"); sys.exit()
-    op = is_open()
-    print(datetime.datetime.now().isoformat(timespec="seconds"), "open=", op)
-    if op and not STATE.exists():
-        notify(); STATE.touch()
-    elif not op and STATE.exists():
-        STATE.unlink()
+    def check():
+        op = is_open()
+        print(datetime.datetime.now().isoformat(timespec="seconds"), "open=", op, flush=True)
+        if op and not STATE.exists():
+            notify(); STATE.touch()
+        elif not op and STATE.exists():
+            STATE.unlink()
+    loop_min = int(os.getenv("LOOP_MINUTES", "0"))  # >0: keep checking every 60s for this long
+    if not loop_min:
+        check(); sys.exit()
+    import time
+    end = time.time() + loop_min * 60
+    while time.time() < end:
+        try: check()
+        except Exception as e: print("error:", e, flush=True)
+        time.sleep(60)

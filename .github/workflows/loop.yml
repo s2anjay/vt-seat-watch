@@ -1,0 +1,13 @@
+name: vt-seat-watch-loop
+# One job checks every 60s for ~5h50m; a new one starts every 5h (overlap = no gaps).
+on:
+  schedule: [{cron: "0 */5 * * *"}]
+  workflow_dispatch:
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p state && python watch.py
+        env: {NTFY_TOPIC: "${{ secrets.NTFY_TOPIC }}", STATE_DIR: state, LOOP_MINUTES: "345"}
