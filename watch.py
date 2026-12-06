@@ -24,7 +24,7 @@ def is_open():
 
 def notify():
     if TOPIC:
-        h = {"Title": "VT seat OPEN", "Priority": "urgent", "Tags": "rotating_light",
+        h = {"Title": "TEST - ignore" if MSG.startswith("TEST") else "VT seat OPEN", "Priority": "urgent", "Tags": "rotating_light",
              "Click": "https://banweb.banner.vt.edu/ssb/prod/twbkwbis.P_WWWLogin"}
         urllib.request.urlopen(urllib.request.Request(f"https://ntfy.sh/{TOPIC}", MSG.encode(), h), timeout=20)
     if EMAIL and os.getenv("GMAIL_SCRIPTS"):  # local only: Gmail API via Hermes OAuth token
