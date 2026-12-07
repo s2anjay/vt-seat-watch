@@ -8,9 +8,6 @@ TERM = os.getenv("VT_TERM", "202701")
 # so they only alert if they fill up and then reopen.
 WATCH = {
     "17163": ("ISE", "2014", "MW 10:10 Savage. Swap 17162 -> 17163.", False),
-    "17747": ("MATH", "2114", "TR 12:30-1:45. Swap 17715 -> 17747.", False),
-    "17719": ("MATH", "2114", "MWF 2:30 PAM 3001. Swap 17715 -> 17719.", True),
-    "22787": ("MATH", "2114", "MWF 2:30 PAM 1003. Swap 17715 -> 22787.", True),
 }
 TOPIC = os.getenv("NTFY_TOPIC", "")
 EMAIL = os.getenv("ALERT_EMAIL", "")
