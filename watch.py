@@ -19,8 +19,10 @@ def open_page(subj, num):
         "CAMPUS": "0", "TERMYEAR": TERM, "CORE_CODE": "AR%", "subj_code": subj, "SCHDTYPE": "%",
         "CRSE_NUMBER": num, "crn": "", "open_only": "on", "disp_comments_in": "N",
         "sess_code": "%", "BTN_PRESSED": "FIND class sections", "inst_name": ""}).encode()
-    html = urllib.request.urlopen("https://selfservice.banner.vt.edu/ssb/HZSKVTSC.P_ProcRequest",
-                                  data, timeout=30).read().decode("utf-8", "ignore")
+    req = urllib.request.Request("https://selfservice.banner.vt.edu/ssb/HZSKVTSC.P_ProcRequest", data,
+        headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36"})
+    html = urllib.request.urlopen(req,
+                                  timeout=30).read().decode("utf-8", "ignore")
     if subj not in html:  # page changed / error -> don't silently say "full"
         raise RuntimeError("unexpected timetable response")
     return html
